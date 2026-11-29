@@ -21,6 +21,16 @@ st.markdown("""
     .stApp { background-color: #0e1117; color: #fafafa; }
     .big-font { font-size: 26px !important; font-weight: bold; }
     .stMetric { background-color: #1a1c23; padding: 10px; border-radius: 8px; }
+    div.stButton > button:first-child {
+        background-color: #1f77b4;
+        color: white;
+        border: none;
+        font-weight: 600;
+    }
+    div.stButton > button:first-child:hover {
+        background-color: #1565c0;
+        color: white;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -193,7 +203,7 @@ st.markdown("---")
 
 # Analysis button
 st.subheader("Get full analysis")
-if st.button("📊 Ask JCTUNVIX Analyst bot"):
+if st.button("Ask JCTUNVIX Analyst bot", type="primary"):
     prompt = f"""Current JCTUNVIX reading request:
 USD/JPY: {data['usdjpy']} ({data['usdjpy_change']:+.2f}%)
 US 10Y: {data['us10y']}%
