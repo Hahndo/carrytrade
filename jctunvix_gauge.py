@@ -9,7 +9,7 @@ import plotly.graph_objects as go
 from datetime import datetime
 
 st.set_page_config(
-    page_title="JCTUNVIX Gauge",
+    page_title="Edit_Guy's JCTUNVIX Gauge",
     page_icon="📊",
     layout="centered",
     initial_sidebar_state="expanded"
@@ -24,7 +24,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("JCTUNVIX")
+st.title("Edit_Guy's JCTUNVIX Gauge")
 st.caption("Japan Carry Trade Unwind Proximity Gauge")
 
 # Sidebar
@@ -123,7 +123,7 @@ score, components = calculate_score(data, jp_yield_override, catalyst_score, wei
 fig = go.Figure(go.Indicator(
     mode="gauge+number+delta",
     value=score,
-    title={"text": "JCTUNVIX Score", "font": {"size": 22, "color": "white"}},
+    title={"text": "Edit_Guy's JCTUNVIX", "font": {"size": 22, "color": "white"}},
     delta={"reference": 40, "increasing": {"color": "#ff4b4b"}, "decreasing": {"color": "#00cc96"}},
     gauge={
         "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "white"},
