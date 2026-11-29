@@ -182,4 +182,22 @@ with st.expander("Component scores"):
     st.caption("Calibrated to 1998, 2008, and 2024 unwind episodes.")
 
 st.markdown("---")
+
+# Analysis button
+st.subheader("Get full analysis")
+if st.button("📊 Ask JCTUNVIX Analyst bot"):
+    prompt = f"""Current JCTUNVIX reading request:
+USD/JPY: {data['usdjpy']} ({data['usdjpy_change']:+.2f}%)
+US 10Y: {data['us10y']}%
+Japan 10Y (used): {jp_yield_override}%
+VIX: {data['vix']}
+Gauge score: {score}
+
+Give me the full reading: zone, component breakdown, catalyst context, and how this compares to historical unwind setups (1998, 2008, 2024)."""
+    st.code(prompt, language=None)
+    st.info("Copy the prompt above and paste it into the **JCTUNVIX Analyst** bot in Grok for the full qualitative analysis and catalyst judgment.")
+
+st.caption("The visual gauge runs here. The deeper analysis and catalyst interpretation lives in the JCTUNVIX Analyst bot.")
+
+st.markdown("---")
 st.caption("Data via Yahoo Finance. Japan 10Y is manual. Not investment advice.")
