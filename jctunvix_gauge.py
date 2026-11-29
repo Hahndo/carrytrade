@@ -150,7 +150,15 @@ fig.update_layout(
     margin=dict(l=20, r=20, t=40, b=10)
 )
 
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(
+    fig,
+    use_container_width=True,
+    config={
+        "displayModeBar": True,
+        "displaylogo": False,
+        "modeBarButtonsToRemove": ["pan2d", "select2d", "lasso2d", "resetScale2d"]
+    }
+)
 
 # Status
 if score < 25:
