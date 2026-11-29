@@ -12,7 +12,7 @@ st.set_page_config(
     page_title="Edit_Guy's JCTUNVIX Gauge",
     page_icon="📊",
     layout="centered",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # Dark theme CSS
@@ -35,33 +35,26 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.title("Edit_Guy's JCTUNVIX Gauge")
-st.caption("Japan Carry Trade Unwind Proximity Gauge")
+st.caption("Japan Carry Trade Unwind Proximity • Auto-updating")
 
-# Sidebar
-with st.sidebar:
-    st.header("Settings")
-    if st.button("🔄 Refresh Data"):
-        st.rerun()
+# Defaults (no user input required)
+jp_yield_override = 2.70
+catalyst_score = 35
+w_rate, w_usdjpy, w_vol, w_cat = 30, 30, 25, 15
 
+# Optional advanced overrides (collapsed by default)
+with st.expander("Advanced overrides (optional)"):
     jp_yield_override = st.number_input(
-        "Japan 10Y yield (%)",
-        min_value=0.0, max_value=5.0, value=2.70, step=0.01,
-        help="Update with latest JGB 10Y if you have a better source."
+        "Japan 10Y yield override (%)",
+        min_value=0.0, max_value=5.0, value=2.70, step=0.01
     )
     catalyst_score = st.slider(
-        "Catalyst / Event risk",
-        0, 100, 35,
-        help="BOJ hike odds, US data surprises, intervention risk, risk-off tone."
+        "Catalyst / Event risk override",
+        0, 100, 35
     )
+    st.caption("Leave these alone for fully automatic operation.")
 
-    st.markdown("---")
-    st.markdown("**Weights**")
-    w_rate = st.slider("Rate differential", 0, 50, 30)
-    w_usdjpy = st.slider("USD/JPY", 0, 50, 30)
-    w_vol = st.slider("VIX", 0, 50, 25)
-    w_cat = st.slider("Catalyst", 0, 50, 15)
-
-    total_w = w_rate + w_usdjpy + w_vol + w_cat or 1
+total_w = w_rate + w_usdjpy + w_vol + w_cat
 
 def fetch_data():
     try:
@@ -218,4 +211,9 @@ Give me the full reading: zone, component breakdown, catalyst context, and how t
 st.caption("The visual gauge runs here. The deeper analysis and catalyst interpretation lives in the JCTUNVIX Analyst bot.")
 
 st.markdown("---")
-st.caption("Data via Yahoo Finance. Japan 10Y is manual. Not investment advice.")
+st.caption("Data via Yahoo Finance. Japan 10Y default 2.70%. Not investment advice.")
+
+# Auto-refresh every 60 seconds
+import time
+time.sleep(60)
+st.rerun()
